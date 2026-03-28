@@ -1,0 +1,5 @@
+# Override the V-JEPA 2 servo mode (normally auto-switched by latent error).
+string mode   # "closed_loop" | "open_loop" | "auto"
+---
+bool   accepted
+string active_mode   # mode now in effect

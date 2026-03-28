@@ -1,0 +1,43 @@
+sim_node:
+  ros__parameters:
+    mjcf_path: "assets/mujoco_menagerie/franka_fr3/scene.xml"
+    image_rate_hz: 30.0
+    state_rate_hz: 100.0
+    camera_left_name: "left_camera"
+    camera_right_name: "right_camera"
+    image_width: 640
+    image_height: 480
+    grasp_height_threshold: 0.1
+    episode_seed: 42
+
+openvla_node:
+  ros__parameters:
+    model_id: "openvla/openvla-7b"
+    model_cache_dir: "~/.cache/huggingface/hub"
+    task_description: "pick up the object on the table"
+    inference_rate_hz: 5.0
+    image_resize_width: 224
+    image_resize_height: 224
+    device: "auto"   # auto -> MPS if available, else cpu
+
+ik_node:
+  ros__parameters:
+    urdf_path: "assets/mujoco_menagerie/franka_fr3/panda.urdf"
+    solver_backend: "pink"   # "pink" | "ikpy"
+    max_iterations: 100
+    tolerance: 0.0001
+
+vjepa_node:
+  ros__parameters:
+    weights_path: "~/.cache/vjepa2/vjepa2_vitl.pt"
+    latent_threshold: 0.05
+    rollout_horizon: 5
+    pd_kp: 1.0
+    pd_kd: 0.1
+    inference_rate_hz: 5.0
+    device: "auto"   # auto -> MPS if available, else cpu
+
+mixer_node:
+  ros__parameters:
+    correction_weight: 0.3
+    dt: 0.2   # 1 / inference_rate_hz

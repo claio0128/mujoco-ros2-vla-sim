@@ -1,0 +1,7 @@
+# Reset the simulation to a new episode.
+int32 seed   # -1 = random seed, >=0 = deterministic
+---
+bool                  success
+string                object_type   # "box" | "sphere" | "cylinder"
+geometry_msgs/Pose    object_pose   # object spawn pose in world frame
+int32                 actual_seed   # seed actually used (useful when seed=-1)

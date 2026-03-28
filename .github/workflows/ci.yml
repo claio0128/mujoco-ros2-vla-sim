@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    container:
+      image: ros:jazzy
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Python deps
+        run: |
+          pip3 install --upgrade pip
+          pip3 install pytest numpy
+
+      - name: Setup ROS2 workspace
+        run: |
+          . /opt/ros/jazzy/setup.sh
+          colcon build --packages-select vla_sim_msgs
+          . install/setup.sh
+          colcon build --packages-skip vla_sim_msgs sim_bringup
+        env:
+          COLCON_HOME: ${{ github.workspace }}/.colcon
+
+      - name: Run unit tests
+        run: |
+          . /opt/ros/jazzy/setup.sh
+          . install/setup.sh
+          colcon test --packages-skip vla_sim_msgs sim_bringup
+          colcon test-result --verbose

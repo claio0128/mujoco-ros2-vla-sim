@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>sim_bringup</name>
+  <version>0.1.0</version>
+  <description>Launch files and system-wide configuration for mujoco-ros2-vla-sim</description>
+  <maintainer email="user@example.com">user</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>mujoco_sim</exec_depend>
+  <exec_depend>perception_openvla</exec_depend>
+  <exec_depend>ik_solver</exec_depend>
+  <exec_depend>vjepa_servoing</exec_depend>
+  <exec_depend>joint_command_mixer</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
