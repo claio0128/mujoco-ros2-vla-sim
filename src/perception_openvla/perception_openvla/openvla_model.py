@@ -72,6 +72,7 @@ class OpenVLAModel(PerceptionBase):
             torch_dtype=torch.float16 if self._device != "cpu" else torch.float32,
             low_cpu_mem_usage=True,
             trust_remote_code=True,
+            attn_implementation="eager",
         ).to(self._device)
         self._model.eval()
 

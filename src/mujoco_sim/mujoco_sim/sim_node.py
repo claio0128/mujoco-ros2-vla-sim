@@ -10,7 +10,18 @@ from scipy.spatial.transform import Rotation
 
 from sensor_msgs.msg import Image, JointState
 from geometry_msgs.msg import PoseStamped
-from cv_bridge import CvBridge
+
+
+def _numpy_to_imgmsg(data: np.ndarray, encoding: str = 'rgb8') -> Image:
+    """Convert HxWx3 uint8 numpy array to sensor_msgs/Image (no cv_bridge)."""
+    msg = Image()
+    msg.height   = data.shape[0]
+    msg.width    = data.shape[1]
+    msg.encoding = encoding
+    msg.is_bigendian = 0
+    msg.step     = data.shape[1] * data.shape[2]
+    msg.data     = data.tobytes()
+    return msg
 
 from vla_sim_msgs.msg import EpisodeStatus
 from vla_sim_msgs.srv import ResetEpisode
@@ -76,7 +87,6 @@ class SimNode(Node):
         self._timer_img   = self.create_timer(img_dt,   self._publish_images)
         self._timer_ep    = self.create_timer(1.0,      self._publish_episode)
 
-        self._bridge         = CvBridge()
         self._episode_start  = self.get_clock().now()
         self.get_logger().info('sim_node ready')
 
@@ -145,10 +155,10 @@ class SimNode(Node):
             self.get_logger().error(f'Render failed: {exc}')
             return
         stamp = self.get_clock().now().to_msg()
-        left_msg                  = self._bridge.cv2_to_imgmsg(left_rgb,  encoding='rgb8')
+        left_msg                  = _numpy_to_imgmsg(left_rgb,  'rgb8')
         left_msg.header.stamp     = stamp
         left_msg.header.frame_id  = 'left_camera'
-        right_msg                 = self._bridge.cv2_to_imgmsg(right_rgb, encoding='rgb8')
+        right_msg                 = _numpy_to_imgmsg(right_rgb, 'rgb8')
         right_msg.header.stamp    = stamp
         right_msg.header.frame_id = 'right_camera'
         self._pub_left.publish(left_msg)

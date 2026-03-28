@@ -6,9 +6,13 @@ from rclpy.node import Node
 
 import numpy as np
 from scipy.spatial.transform import Rotation
-from cv_bridge import CvBridge
 
 from sensor_msgs.msg import Image
+
+
+def _imgmsg_to_numpy(msg: Image) -> np.ndarray:
+    """Convert sensor_msgs/Image (rgb8) to HxWx3 uint8 numpy array (no cv_bridge)."""
+    return np.frombuffer(bytes(msg.data), dtype=np.uint8).reshape(msg.height, msg.width, 3)
 from geometry_msgs.msg import PoseStamped
 
 from vla_sim_msgs.msg import EEDelta
@@ -48,7 +52,6 @@ class OpenVLANode(Node):
         rate = self.get_parameter('inference_rate_hz').value
         self._timer = self.create_timer(1.0 / rate, self._infer)
 
-        self._bridge         = CvBridge()
         self._latest_image:  np.ndarray | None = None
         self._latest_ee:     np.ndarray | None = None   # 4×4
         self._model_loaded:  bool = False
@@ -77,7 +80,7 @@ class OpenVLANode(Node):
     # ── Subscribers ────────────────────────────────────────────────────────
 
     def _on_image(self, msg: Image) -> None:
-        self._latest_image = self._bridge.imgmsg_to_cv2(msg, desired_encoding='rgb8')
+        self._latest_image = _imgmsg_to_numpy(msg)
 
     def _on_ee_pose(self, msg: PoseStamped) -> None:
         self._latest_ee = _pose_to_matrix(msg)

@@ -8,3 +8,5 @@ __pycache__/
 *.pt
 *.bin
 *.safetensors
+assets/
+.build/

@@ -37,7 +37,7 @@ class IKNode(Node):
     def __init__(self) -> None:
         super().__init__('ik_node')
 
-        self.declare_parameter('urdf_path',      'assets/mujoco_menagerie/franka_fr3/panda.urdf')
+        self.declare_parameter('urdf_path',      'assets/mujoco_menagerie/franka_fr3/fr3.xml')
         self.declare_parameter('solver_backend', 'pink')
         self.declare_parameter('max_iterations', 200)
         self.declare_parameter('tolerance',      1e-4)

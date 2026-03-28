@@ -47,16 +47,31 @@ class PinkIKSolver(IKSolverBase):
         self._data        = None   # pin.Data
         self._ee_frame_id: int | None = None
 
-    def load_robot(self, urdf_path: str) -> None:
+    def load_robot(self, robot_path: str) -> None:
         import pinocchio as pin
-        self._model = pin.buildModelFromUrdf(urdf_path)
-        self._data  = self._model.createData()
-        if not self._model.existFrame(self._ee_frame):
-            available = [self._model.frames[i].name for i in range(self._model.nframes)]
-            raise ValueError(
-                f"Frame '{self._ee_frame}' not found. Available: {available}"
-            )
-        self._ee_frame_id = self._model.getFrameId(self._ee_frame)
+        if robot_path.endswith('.xml'):
+            result = pin.buildModelsFromMJCF(robot_path)
+            self._model = result[0]  # (model, collision_model, visual_model)
+        else:
+            self._model = pin.buildModelFromUrdf(robot_path)
+        self._data = self._model.createData()
+        # Find a usable EE frame: prefer configured name, then any hand/ee frame
+        if self._model.existFrame(self._ee_frame):
+            self._ee_frame_id = self._model.getFrameId(self._ee_frame)
+        else:
+            candidates = [
+                'attachment_site', 'panda_hand', 'hand',
+                'end_effector', 'ee', 'tool0', 'flange',
+            ]
+            for cand in candidates:
+                if self._model.existFrame(cand):
+                    self._ee_frame    = cand
+                    self._ee_frame_id = self._model.getFrameId(cand)
+                    break
+            else:
+                # Fall back to last non-universe frame
+                self._ee_frame_id = self._model.nframes - 1
+                self._ee_frame    = self._model.frames[self._ee_frame_id].name
 
     def solve(
         self,

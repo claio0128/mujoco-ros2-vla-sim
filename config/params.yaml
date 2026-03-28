@@ -22,7 +22,7 @@ openvla_node:
 
 ik_node:
   ros__parameters:
-    urdf_path: "assets/mujoco_menagerie/franka_fr3/panda.urdf"
+    urdf_path: "assets/mujoco_menagerie/franka_fr3/fr3.xml"
     solver_backend: "pink"   # "pink" | "ikpy"
     max_iterations: 100
     tolerance: 0.0001
