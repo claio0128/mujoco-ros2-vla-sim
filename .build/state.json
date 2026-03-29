@@ -1,0 +1,32 @@
+{
+  "project_name": "mujoco-ros2-vla-sim",
+  "current_phase": "3-complete",
+  "involvement": "supervised",
+  "deployment_model": "monolith",
+  "tech_stack": {
+    "ros2": "Jazzy/Humble",
+    "python": "3.10+",
+    "mujoco": ">=3.0",
+    "robot_model": "franka_panda (mujoco_menagerie)",
+    "ik_solver": "pink (primary), ikpy (fallback)",
+    "vla": "openvla/openvla-7b (HuggingFace)",
+    "world_model": "V-JEPA 2 (Meta)",
+    "inference_device": "mps (Apple Silicon), fallback cpu"
+  },
+  "components": [
+    "vla_sim_msgs",
+    "mujoco_sim",
+    "perception_openvla",
+    "ik_solver",
+    "vjepa_servoing",
+    "joint_command_mixer",
+    "sim_bringup"
+  ],
+  "config": {
+    "max_review_rounds": 3,
+    "max_test_retries": 3,
+    "parallel_limit": 5
+  },
+  "created_at": "2026-03-28T00:00:00Z",
+  "updated_at": "2026-03-29T00:00:00Z"
+}
