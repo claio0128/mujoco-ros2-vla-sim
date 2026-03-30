@@ -1,0 +1,32 @@
+{
+  "components": [
+    "vla_sim_msgs",
+    "mujoco_sim",
+    "perception_openvla",
+    "ik_solver",
+    "vjepa_servoing",
+    "joint_command_mixer",
+    "sim_bringup"
+  ],
+  "edges": [
+    {"from": "vla_sim_msgs",        "to": "mujoco_sim"},
+    {"from": "vla_sim_msgs",        "to": "perception_openvla"},
+    {"from": "vla_sim_msgs",        "to": "ik_solver"},
+    {"from": "vla_sim_msgs",        "to": "vjepa_servoing"},
+    {"from": "vla_sim_msgs",        "to": "joint_command_mixer"},
+    {"from": "mujoco_sim",          "to": "joint_command_mixer"},
+    {"from": "perception_openvla",  "to": "ik_solver"},
+    {"from": "ik_solver",           "to": "joint_command_mixer"},
+    {"from": "vjepa_servoing",      "to": "joint_command_mixer"},
+    {"from": "mujoco_sim",          "to": "sim_bringup"},
+    {"from": "perception_openvla",  "to": "sim_bringup"},
+    {"from": "ik_solver",           "to": "sim_bringup"},
+    {"from": "vjepa_servoing",      "to": "sim_bringup"},
+    {"from": "joint_command_mixer", "to": "sim_bringup"}
+  ],
+  "parallel_groups": [
+    ["vla_sim_msgs"],
+    ["mujoco_sim", "perception_openvla", "ik_solver", "vjepa_servoing", "joint_command_mixer"],
+    ["sim_bringup"]
+  ]
+}
